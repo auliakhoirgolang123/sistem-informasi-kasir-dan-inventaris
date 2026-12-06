@@ -30,6 +30,7 @@ Aplikasi desktop berbasis **Java 17 (Swing)** dan **MySQL (JDBC)** untuk mengelo
 ## Class Diagram
 
 ```mermaid
+classDiagram
     %% ===== PACKAGE MODEL =====
     class DapatDidiskon {
         <<interface>>
@@ -167,3 +168,4 @@ Aplikasi desktop berbasis **Java 17 (Swing)** dan **MySQL (JDBC)** untuk mengelo
     PanelKasir --> TransaksiDAO
     PanelLaporan --> TransaksiDAO
     PanelLaporan ..> LaporanExporter : uses
+```
