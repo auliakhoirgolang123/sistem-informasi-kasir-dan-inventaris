@@ -1,5 +1,3 @@
-// [Bantuan AI]: Jendela utama aplikasi GUI Kasir & Inventaris dengan 3 tab terintegrasi
-// [Tujuan]: Menyatukan panel Inventaris, Kasir, dan Laporan serta melakukan auto-refresh saat berpindah tab
 package ui;
 
 import javax.swing.*;
@@ -12,20 +10,23 @@ public class MainFrame extends JFrame {
         setLocationRelativeTo(null);
 
         PanelInventaris panelInventaris = new PanelInventaris();
+        PanelPelanggan panelPelanggan = new PanelPelanggan();
         PanelKasir panelKasir = new PanelKasir();
         PanelLaporan panelLaporan = new PanelLaporan();
 
         JTabbedPane tabbedPane = new JTabbedPane();
         tabbedPane.addTab("1. Inventaris Produk", panelInventaris);
-        tabbedPane.addTab("2. Kasir & Transaksi", panelKasir);
-        tabbedPane.addTab("3. Laporan & Ekspor CSV", panelLaporan);
+        tabbedPane.addTab("2. Data Pelanggan", panelPelanggan);
+        tabbedPane.addTab("3. Kasir & Transaksi", panelKasir);
+        tabbedPane.addTab("4. Laporan & Ekspor CSV", panelLaporan);
 
         // Auto-refresh data setiap kali pengguna berpindah tab
         tabbedPane.addChangeListener(e -> {
             int idx = tabbedPane.getSelectedIndex();
             if (idx == 0) panelInventaris.muatDataTabel();
-            else if (idx == 1) panelKasir.muatDataCombo();
-            else if (idx == 2) panelLaporan.muatDataLaporan();
+            else if (idx == 1) panelPelanggan.muatDataTabel();
+            else if (idx == 2) panelKasir.muatDataCombo();
+            else if (idx == 3) panelLaporan.muatDataLaporan();
         });
 
         add(tabbedPane);

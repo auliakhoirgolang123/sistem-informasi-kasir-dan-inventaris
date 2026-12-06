@@ -135,6 +135,7 @@ classDiagram
     class PanelInventaris
     class PanelKasir
     class PanelLaporan
+    class PanelPelanggan
 
     %% ===== RELASI MODEL =====
     DapatDidiskon <|.. Produk : implements
@@ -162,10 +163,12 @@ classDiagram
     MainFrame *-- PanelInventaris
     MainFrame *-- PanelKasir
     MainFrame *-- PanelLaporan
+    MainFrame *-- PanelPelanggan
+    PanelPelanggan --> PelangganDAO
     PanelInventaris --> ProdukDAO
     PanelKasir --> ProdukDAO
     PanelKasir --> PelangganDAO
     PanelKasir --> TransaksiDAO
     PanelLaporan --> TransaksiDAO
     PanelLaporan ..> LaporanExporter : uses
-```
+```l

@@ -1,5 +1,3 @@
-// [Bantuan AI]: Pembuatan kelas TestCheckpoint2 untuk menguji CRUD DAO, transaksi database, dan ekspor CSV
-// [Tujuan]: Memverifikasi bahwa seluruh lapisan data (MySQL + File I/O) berjalan tanpa error sebelum pemeriksaan Checkpoint 2
 import dao.PelangganDAO;
 import dao.ProdukDAO;
 import dao.TransaksiDAO;

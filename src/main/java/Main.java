@@ -1,5 +1,3 @@
-// [Bantuan AI]: Pembuatan kelas Main untuk simulasi pengujian Checkpoint 1
-// [Tujuan]: Mendemonstrasikan polimorfisme tanpa instanceof, sorting/filtering, dan penanganan eksepsi tanpa crash
 import exception.KasirException;
 import model.AlatTulis;
 import model.BukuCetak;

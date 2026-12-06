@@ -98,4 +98,50 @@ public class ProdukDAO {
             return new AlatTulis(kode, nama, harga, stok, info);
         }
     }
+    
+    // 6. SEARCH & FILTER: Cari berdasarkan kode/nama dan filter jenis produk
+    public List<Produk> cariProduk(String keyword, String filterJenis) throws SQLException {
+        List<Produk> daftar = new ArrayList<>();
+        String sql = "SELECT * FROM produk WHERE (kode_produk LIKE ? OR nama LIKE ?)";
+        if (!"SEMUA".equalsIgnoreCase(filterJenis)) {
+            sql += " AND jenis_produk = ?";
+        }
+
+        try (Connection conn = DatabaseConnection.getConnection();
+             PreparedStatement ps = conn.prepareStatement(sql)) {
+            String pola = "%" + keyword + "%";
+            ps.setString(1, pola);
+            ps.setString(2, pola);
+            if (!"SEMUA".equalsIgnoreCase(filterJenis)) {
+                ps.setString(3, filterJenis);
+            }
+            try (ResultSet rs = ps.executeQuery()) {
+                while (rs.next()) {
+                    daftar.add(mappingResultSet(rs));
+                }
+            }
+        }
+        return daftar;
+    }
+
+    // 7. AUTO-INCREMENT KODE: Ambil kode terakhir di DB lalu lanjutkan (+1)
+    public String generateKodeOtomatis(String jenisProduk) throws SQLException {
+        String prefix = "BUKU".equalsIgnoreCase(jenisProduk) ? "BK" : "AT";
+        String sql = "SELECT kode_produk FROM produk WHERE kode_produk LIKE ? ORDER BY kode_produk DESC LIMIT 1";
+
+        try (Connection conn = DatabaseConnection.getConnection();
+             PreparedStatement ps = conn.prepareStatement(sql)) {
+            ps.setString(1, prefix + "%");
+            try (ResultSet rs = ps.executeQuery()) {
+                if (rs.next()) {
+                    String kodeTerakhir = rs.getString("kode_produk"); // misal: "AT03"
+                    String angkaStr = kodeTerakhir.substring(prefix.length()); // ambil "03"
+                    int nomorBerikutnya = Integer.parseInt(angkaStr) + 1; // jadi 4
+                    return String.format("%s%02d", prefix, nomorBerikutnya); // jadi "AT04"
+                }
+            }
+        }
+        return prefix + "01"; // Jika belum ada data sama sekali di kategori itu
+    }
+    
 }

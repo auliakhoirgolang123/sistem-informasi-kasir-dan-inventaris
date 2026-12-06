@@ -1,5 +1,3 @@
-// [Bantuan AI]: Pembuatan panel GUI Swing untuk transaksi kasir dan keranjang belanja
-// [Tujuan]: Memproses transaksi penjualan, validasi stok, dan menyimpan ke MySQL lewat TransaksiDAO
 package ui;
 
 import dao.PelangganDAO;
