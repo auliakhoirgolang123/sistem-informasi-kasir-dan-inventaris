@@ -28,4 +28,10 @@ public class BukuCetak extends Produk implements DapatDidiskon {
     public double hitungDiskon(double persenDiskon) {        
         return hitungHargaJual() * (persenDiskon / 100);      
     }
+    
+    @Override
+    public String getJenisProduk() { return "BUKU"; }
+
+    @Override
+    public String getInfoTambahan() { return penulis; }
 }

@@ -24,4 +24,10 @@ public class AlatTulis extends Produk implements DapatDidiskon {
     public double hitungDiskon(double persenDiskon) {       
         return hitungHargaJual() * (persenDiskon / 100);
     }
+    
+    @Override
+    public String getJenisProduk() { return "ALAT_TULIS"; }
+
+    @Override
+    public String getInfoTambahan() { return merek; }
 }

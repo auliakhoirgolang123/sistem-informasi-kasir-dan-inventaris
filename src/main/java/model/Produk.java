@@ -17,6 +17,9 @@ public abstract class Produk {
 
     // Method abstract: wajib diisi rumusnya oleh masing-masing kelas turunan
     public abstract double hitungHargaJual();
+    
+    public abstract String getJenisProduk();
+    public abstract String getInfoTambahan();
 
     // Getter untuk mengambil nilai atribut
     public String getKodeProduk() { return kodeProduk; }

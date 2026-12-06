@@ -5,7 +5,7 @@ package model;
 public class Pelanggan {
     private String idPelanggan;
     private String nama;
-    private boolean member; // true jika punya kartu member, false jika pembeli biasa
+    private boolean member; 
 
     public Pelanggan(String idPelanggan, String nama, boolean member) {
         this.idPelanggan = idPelanggan;
