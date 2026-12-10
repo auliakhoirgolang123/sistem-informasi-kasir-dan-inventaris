@@ -14,8 +14,6 @@ public class DetailTransaksi {
     public Produk getProduk() { return produk; }
     public int getJumlah() { return jumlah; }
 
-    // COBA KAMU ISI BARIS INI:
-    // Rumus subtotal = harga jual satuan produk dikali jumlah yang dibeli
     public double hitungSubtotal() {        
         return produk.hitungHargaJual() * jumlah;
     }

@@ -1,3 +1,4 @@
-No Faktur,Tanggal,Nama Pelanggan,Total Belanja
-INV-1796545442122,2026-12-06,Andi Pratama,168000
-INV-1796546323703,2026-12-06,Siti Aminah,550000
+No Faktur,Tanggal,Nama Pelanggan,Status Member,Total Belanja
+INV-1796857747798,2026-12-10,Andi Pratama,Member,5500
+INV-1796546323703,2026-12-06,Siti Aminah,Non-Member,550000
+INV-1796545442122,2026-12-06,Andi Pratama,Member,168000

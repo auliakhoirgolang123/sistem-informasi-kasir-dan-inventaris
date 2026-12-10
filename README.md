@@ -164,6 +164,7 @@ classDiagram
     MainFrame *-- PanelKasir
     MainFrame *-- PanelLaporan
     MainFrame *-- PanelPelanggan
+    MainFrame *-- PanelPelanggan
     PanelPelanggan --> PelangganDAO
     PanelInventaris --> ProdukDAO
     PanelKasir --> ProdukDAO
@@ -171,4 +172,5 @@ classDiagram
     PanelKasir --> TransaksiDAO
     PanelLaporan --> TransaksiDAO
     PanelLaporan ..> LaporanExporter : uses
+    PanelPelanggan --> PelangganDAO
 ```l

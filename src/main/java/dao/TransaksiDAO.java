@@ -67,24 +67,25 @@ public class TransaksiDAO {
 
     // Mengambil rekap transaksi (JOIN tabel transaksi & pelanggan) untuk laporan / ekspor CSV
     public List<String[]> ambilRekapTransaksi() throws SQLException {
-        List<String[]> rekap = new ArrayList<>();
-        String sql = "SELECT t.no_faktur, t.tanggal, p.nama AS nama_pelanggan, t.total_belanja " +
-                     "FROM transaksi t " +
-                     "JOIN pelanggan p ON t.id_pelanggan = p.id_pelanggan " +
-                     "ORDER BY t.tanggal DESC";
+     List<String[]> rekap = new ArrayList<>();
+     String sql = "SELECT t.no_faktur, t.tanggal, p.nama, p.member, t.total_belanja " +
+                  "FROM transaksi t " +
+                  "JOIN pelanggan p ON t.id_pelanggan = p.id_pelanggan " +
+                  "ORDER BY t.tanggal DESC, t.no_faktur DESC";
 
-        try (Connection conn = DatabaseConnection.getConnection();
-             PreparedStatement ps = conn.prepareStatement(sql);
-             ResultSet rs = ps.executeQuery()) {
-            while (rs.next()) {
-                rekap.add(new String[]{
-                        rs.getString("no_faktur"),
-                        rs.getDate("tanggal").toString(),
-                        rs.getString("nama_pelanggan"),
-                        String.format("%.0f", rs.getDouble("total_belanja"))
-                });
-            }
-        }
-        return rekap;
-    }
+     try (Connection conn = DatabaseConnection.getConnection();
+          PreparedStatement ps = conn.prepareStatement(sql);
+          ResultSet rs = ps.executeQuery()) {
+         while (rs.next()) {
+             rekap.add(new String[]{
+                     rs.getString("no_faktur"),
+                     rs.getDate("tanggal").toString(),
+                     rs.getString("nama"),
+                     rs.getBoolean("member") ? "Member" : "Non-Member",
+                     String.format("%.0f", rs.getDouble("total_belanja"))
+             });
+         }
+     }
+     return rekap;
+ }
 }

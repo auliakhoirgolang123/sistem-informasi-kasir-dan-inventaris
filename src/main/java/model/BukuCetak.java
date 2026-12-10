@@ -22,7 +22,6 @@ public class BukuCetak extends Produk implements DapatDidiskon {
         return getHargaDasar() + (getHargaDasar() * 0.05);
     }
 
-    // COBA KAMU ISI BAGIAN INI (wajib ada karena 'implements DapatDidiskon'):
     // Rumus diskon: hitungHargaJual() dikali (persenDiskon / 100)
     @Override
     public double hitungDiskon(double persenDiskon) {        

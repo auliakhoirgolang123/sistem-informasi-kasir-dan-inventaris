@@ -19,7 +19,12 @@ import java.util.stream.Collectors;
 public class InventarisService {
     // Map dengan parameter tipe spesifik: Kunci = kodeProduk (String), Isi = objek Produk
     private Map<String, Produk> katalogProduk = new HashMap<>();
-
+    
+    /**
+     * Mendaftarkan objek produk baru ke dalam katalog inventaris di memori.
+     *
+     * @param produk objek turunan {@link Produk} ({@code BukuCetak} atau {@code AlatTulis})
+     */
     // 1. Menambah barang ke inventaris dengan validasi
     public void tambahProduk(Produk produk) throws InputTidakValidException {
         if (produk.getHargaDasar() <= 0 || produk.getStok() < 0) {
@@ -50,7 +55,16 @@ public class InventarisService {
                 .filter(p -> p.getStok() < 5)
                 .collect(Collectors.toList());
     }
-
+    
+    
+    /**
+    * Memvalidasi ketersediaan stok produk lalu menambahkannya sebagai item ke transaksi.
+    *
+    * @param transaksi  objek {@link Transaksi} aktif yang sedang diproses
+    * @param kodeProduk kode unik produk yang dibeli
+    * @param jumlah     kuantitas unit yang diminta pembeli
+    * @throws KasirException jika kode produk tidak ditemukan atau stok tidak mencukupi
+    */
     // 5. Memproses pembelian 1 item pada transaksi (cek stok + kurangi stok)
     public void prosesItemTransaksi(Transaksi transaksi, String kodeProduk, int jumlahBeli)
             throws ProdukTidakDitemukanException, InputTidakValidException, StokTidakCukupException {

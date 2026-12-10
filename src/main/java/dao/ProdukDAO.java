@@ -1,5 +1,18 @@
 // [Bantuan AI]: Pembuatan kelas ProdukDAO untuk operasi CRUD tabel produk menggunakan PreparedStatement
 // [Tujuan]: Memenuhi syarat lapisan data MySQL/JDBC dengan pola DAO yang aman dari SQL Injection
+/**
+ * Penerapan Design Pattern: Data Access Object (DAO).
+ *
+ * Alasan Penggunaan (3 Kalimat):
+ * 1. Pola DAO memisahkan logika akses basis data (query SQL dan JDBC) dari logika bisnis serta tampilan antarmuka pengguna (Swing).
+ * 2. Pemisahan ini menjaga agar kelas GUI seperti PanelInventaris dan PanelKasir tetap bersih karena cukup memanggil method Java seperti tambah() atau ambilSemua() tanpa perlu menulis SQL.
+ * 3. Struktur kode menjadi jauh lebih terorganisir dan mudah diuji secara terpisah tanpa harus menjalankan tampilan grafis terlebih dahulu.
+ *
+ * Dua Kemungkinan Nyata yang Membuatnya Perlu:
+ * 1. Migrasi Basis Data: Jika di masa depan toko beralih dari MySQL ke PostgreSQL atau SQLite, perubahan kode cukup dilakukan di dalam paket dao tanpa menyentuh satu baris pun kode di paket ui maupun model.
+ * 2. Penggunaan Ulang di Banyak Fitur: Query pengambilan data produk yang sama dapat dipakai serentak oleh PanelInventaris, dropdown PanelKasir, dan pengujian otomatis JUnit tanpa duplikasi query SQL.
+ */
+
 package dao;
 
 import model.AlatTulis;

@@ -19,11 +19,22 @@ public class Transaksi {
         this.daftarItem = new ArrayList<>(); // Menyiapkan keranjang belanja kosong
     }
 
+    /**
+    * Menambahkan satu baris rincian belanja ke dalam daftar item transaksi.
+    *
+    * @param item objek {@link DetailTransaksi} yang berisi produk dan kuantitas pembelian
+    */
     // Menambahkan 1 baris barang ke keranjang transaksi
     public void tambahItem(DetailTransaksi item) {
         this.daftarItem.add(item);
     }
+    
 
+    /**
+    * Menghitung total nominal belanja seluruh item dalam faktur ini secara polimorfik.
+    *
+    * @return total harga jual seluruh item dalam satuan Rupiah
+    */
     // Menghitung total seluruh belanjaan dalam satu struk
     public double hitungTotalBelanja() {
         double total = 0;

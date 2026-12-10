@@ -8,6 +8,7 @@ import javax.swing.table.DefaultTableModel;
 import java.awt.*;
 import java.sql.SQLException;
 import java.util.List;
+import exception.InputTidakValidException;
 
 public class PanelPelanggan extends JPanel {
     private PelangganDAO pelangganDAO = new PelangganDAO();
@@ -149,13 +150,13 @@ public class PanelPelanggan extends JPanel {
         }
     }
 
-    private Pelanggan ambilInputForm() {
+    private Pelanggan ambilInputForm() throws InputTidakValidException {
         String id = txtId.getText().trim();
         String nama = txtNama.getText().trim();
         boolean member = chkMember.isSelected();
 
         if (id.isEmpty() || nama.isEmpty()) {
-            throw new IllegalArgumentException("Nama pelanggan wajib diisi.");
+            throw new InputTidakValidException("Nama pelanggan wajib diisi dan tidak boleh kosong.");
         }
         return new Pelanggan(id, nama, member);
     }
@@ -171,8 +172,10 @@ public class PanelPelanggan extends JPanel {
             JOptionPane.showMessageDialog(this, "Pelanggan " + p.getIdPelanggan() + " berhasil ditambahkan!");
             resetForm();
             muatDataTabel();
-        } catch (Exception ex) {
-            JOptionPane.showMessageDialog(this, "Gagal menambah: " + ex.getMessage(), "Error", JOptionPane.ERROR_MESSAGE);
+        } catch (InputTidakValidException ex) {
+            JOptionPane.showMessageDialog(this, ex.getMessage(), "Input Tidak Valid", JOptionPane.WARNING_MESSAGE);
+        } catch (SQLException ex) {
+            JOptionPane.showMessageDialog(this, "Gagal menyimpan pelanggan: " + ex.getMessage(), "Kesalahan Database", JOptionPane.ERROR_MESSAGE);
         }
     }
 
@@ -187,8 +190,10 @@ public class PanelPelanggan extends JPanel {
             JOptionPane.showMessageDialog(this, "Data pelanggan berhasil diperbarui!");
             resetForm();
             muatDataTabel();
-        } catch (Exception ex) {
-            JOptionPane.showMessageDialog(this, "Gagal mengubah: " + ex.getMessage(), "Error", JOptionPane.ERROR_MESSAGE);
+        } catch (InputTidakValidException ex) {
+            JOptionPane.showMessageDialog(this, ex.getMessage(), "Input Tidak Valid", JOptionPane.WARNING_MESSAGE);
+        } catch (SQLException ex) {
+            JOptionPane.showMessageDialog(this, "Gagal memperbarui pelanggan: " + ex.getMessage(), "Kesalahan Database", JOptionPane.ERROR_MESSAGE);
         }
     }
 
